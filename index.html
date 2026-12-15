@@ -51,7 +51,7 @@
   /* Cartes tcolorbox : colback=white, colframe=mycyan, ombre */
   .grille {
     width: 100%;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    display: grid; grid-template-columns: repeat(3, 1fr);
     gap: 18px;
   }
   .carte {
@@ -65,8 +65,8 @@
   .carte h2 { color: #000; font-size: 1.05rem; font-weight: bold; }
   .carte p { font-size: .92rem; color: #333; flex: 1; }
   .carte .ouvrir { font-size: .85rem; font-weight: bold; color: var(--bleu-titre); }
-  footer {
-    padding: 10px; font-size: .78rem; color: var(--gris); text-align: center;
+  @media (max-width: 800px) {
+    .grille { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -78,8 +78,8 @@
 <main>
   <!-- \MyTitle : spirale de Fibonacci + titre -->
   <div class="titre-box">
-    <svg width="190" height="165" viewBox="-155 -120 265 225" aria-hidden="true">
-      <g transform="scale(7)">
+    <svg width="170" height="215" viewBox="-75 -205 250 315" aria-hidden="true">
+      <g transform="scale(7,-7)">
         <g fill="none" stroke="#00d4e6" stroke-opacity="0.25" stroke-width="0.35">
           <rect x="-1" y="0" width="1" height="1"/>
           <rect x="-2" y="-1" width="1" height="1"/>
