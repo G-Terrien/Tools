@@ -3,91 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Outils pédagogiques — G. Terrien</title>
+<title>Outils pédagogiques</title>
 <style>
-  :root {
-    --bleu: #1f3a5f;
-    --bleu-clair: #3d6ab0;
-    --fond: #f4f6fa;
-    --carte: #ffffff;
-    --texte: #222;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: var(--fond);
-    color: var(--texte);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  header {
-    background: linear-gradient(135deg, var(--bleu), var(--bleu-clair));
-    color: #fff;
-    width: 100%;
-    text-align: center;
-    padding: 2.5rem 1rem;
-  }
-  header h1 { font-size: 2rem; letter-spacing: 0.5px; }
-  header p { margin-top: 0.5rem; opacity: 0.9; font-size: 1.05rem; }
-  main {
-    width: 100%;
-    max-width: 1000px;
-    padding: 2rem 1rem 3rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-  }
-  .carte {
-    background: var(--carte);
-    border-radius: 14px;
-    padding: 1.8rem;
-    text-decoration: none;
-    color: var(--texte);
-    box-shadow: 0 3px 10px rgba(31, 58, 95, 0.10);
-    border: 1px solid #e3e8f0;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .carte:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(31, 58, 95, 0.18);
-  }
-  .carte .icone { font-size: 2.2rem; }
-  .carte h2 { color: var(--bleu); font-size: 1.25rem; }
-  .carte p { font-size: 0.95rem; line-height: 1.45; color: #555; }
-  .carte .ouvrir { margin-top: auto; font-weight: 600; color: var(--bleu-clair); }
-  footer {
-    margin-top: auto;
-    padding: 1rem;
-    font-size: 0.85rem;
-    color: #888;
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0f172a; color: #e2e8f0; line-height: 1.5; font-size: 16px;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+header {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 18px 24px; border-bottom: 2px solid #38bdf8;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+header h1 { font-size: 1.35rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+header h1 .badge {
+  background: #38bdf8; color: #0f172a; padding: 2px 10px;
+  border-radius: 20px; font-size: .7rem; font-weight: 700; letter-spacing: .5px;
+}
+header .sub { color: #94a3b8; font-size: .85rem; margin-top: 3px; }
+main {
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 20px; flex: 1;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
+  align-content: start;
+}
+.carte {
+  background: #1e293b; border: 1px solid #475569; border-radius: 12px;
+  padding: 18px; text-decoration: none; color: #e2e8f0;
+  transition: border .15s, background .15s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.carte:hover { border-color: #38bdf8; background: #16223a; }
+.carte:active { transform: scale(.98); }
+.carte .chnum {
+  background: #0f172a; border: 1px solid #475569; color: #38bdf8; font-weight: 700;
+  border-radius: 8px; min-width: 32px; height: 32px; display: inline-flex;
+  align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0;
+}
+.carte h2 { font-size: 1.05rem; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+.carte p { font-size: .92rem; color: #94a3b8; line-height: 1.45; flex: 1; }
+.carte .ouvrir { font-size: .85rem; font-weight: 600; color: #38bdf8; }
+footer {
+  padding: 12px 24px; font-size: .78rem; color: #94a3b8;
+  text-align: center; border-top: 1px solid #475569;
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>Outils pédagogiques</h1>
-  <p>Choisissez l'application dont vous avez besoin</p>
+  <h1>Outils pédagogiques <span class="badge">EN LIGNE</span></h1>
+  <div class="sub">Choisissez l'application dont vous avez besoin</div>
 </header>
 <main>
   <a class="carte" href="https://g-terrien.github.io/Automatisme/">
-    <span class="icone">⚡</span>
+    <span class="chnum">1</span>
     <h2>Automatismes</h2>
     <p>Génération d'exercices d'automatismes de mathématiques (cahiers 2nde et 1re) pour l'entraînement des élèves.</p>
     <span class="ouvrir">Ouvrir l'application →</span>
   </a>
   <a class="carte" href="https://g-terrien.github.io/Aide-la-correction-de-devoir/">
-    <span class="icone">✅</span>
+    <span class="chnum">2</span>
     <h2>Aide à la correction de devoirs</h2>
     <p>Outil d'aide à la correction des devoirs pour gagner du temps sur la correction des copies.</p>
     <span class="ouvrir">Ouvrir l'application →</span>
   </a>
   <a class="carte" href="https://g-terrien.github.io/Plan-de-classe/">
-    <span class="icone">🪑</span>
+    <span class="chnum">3</span>
     <h2>Plan de classe</h2>
     <p>Création et gestion des plans de classe : dispositions de la salle et placement des élèves.</p>
     <span class="ouvrir">Ouvrir l'application →</span>
