@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outils pédagogiques — G. Terrien</title>
+<style>
+  :root {
+    --bleu: #1f3a5f;
+    --bleu-clair: #3d6ab0;
+    --fond: #f4f6fa;
+    --carte: #ffffff;
+    --texte: #222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    background: linear-gradient(135deg, var(--bleu), var(--bleu-clair));
+    color: #fff;
+    width: 100%;
+    text-align: center;
+    padding: 2.5rem 1rem;
+  }
+  header h1 { font-size: 2rem; letter-spacing: 0.5px; }
+  header p { margin-top: 0.5rem; opacity: 0.9; font-size: 1.05rem; }
+  main {
+    width: 100%;
+    max-width: 1000px;
+    padding: 2rem 1rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .carte {
+    background: var(--carte);
+    border-radius: 14px;
+    padding: 1.8rem;
+    text-decoration: none;
+    color: var(--texte);
+    box-shadow: 0 3px 10px rgba(31, 58, 95, 0.10);
+    border: 1px solid #e3e8f0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(31, 58, 95, 0.18);
+  }
+  .carte .icone { font-size: 2.2rem; }
+  .carte h2 { color: var(--bleu); font-size: 1.25rem; }
+  .carte p { font-size: 0.95rem; line-height: 1.45; color: #555; }
+  .carte .ouvrir { margin-top: auto; font-weight: 600; color: var(--bleu-clair); }
+  footer {
+    margin-top: auto;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Outils pédagogiques</h1>
+  <p>Choisissez l'application dont vous avez besoin</p>
+</header>
+<main>
+  <a class="carte" href="https://g-terrien.github.io/Automatisme/">
+    <span class="icone">⚡</span>
+    <h2>Automatismes</h2>
+    <p>Génération d'exercices d'automatismes de mathématiques (cahiers 2nde et 1re) pour l'entraînement des élèves.</p>
+    <span class="ouvrir">Ouvrir l'application →</span>
+  </a>
+  <a class="carte" href="https://g-terrien.github.io/Aide-la-correction-de-devoir/">
+    <span class="icone">✅</span>
+    <h2>Aide à la correction de devoirs</h2>
+    <p>Outil d'aide à la correction des devoirs pour gagner du temps sur la correction des copies.</p>
+    <span class="ouvrir">Ouvrir l'application →</span>
+  </a>
+  <a class="carte" href="https://g-terrien.github.io/Plan-de-classe/">
+    <span class="icone">🪑</span>
+    <h2>Plan de classe</h2>
+    <p>Création et gestion des plans de classe : dispositions de la salle et placement des élèves.</p>
+    <span class="ouvrir">Ouvrir l'application →</span>
+  </a>
+</main>
+<footer>G. Terrien — Outils pour l'enseignement</footer>
+</body>
+</html>
