@@ -65,9 +65,6 @@
   .carte h2 { color: #000; font-size: 1.05rem; font-weight: bold; }
   .carte p { font-size: .92rem; color: #333; flex: 1; }
   .carte .ouvrir { font-size: .85rem; font-weight: bold; color: var(--bleu-titre); }
-  @media (max-width: 800px) {
-    .grille { grid-template-columns: 1fr; }
-  }
 </style>
 </head>
 <body>
@@ -78,20 +75,20 @@
 <main>
   <!-- \MyTitle : spirale de Fibonacci + titre -->
   <div class="titre-box">
-    <svg width="170" height="215" viewBox="-75 -205 250 315" aria-hidden="true">
-      <g transform="scale(7,-7)">
-        <g fill="none" stroke="#00d4e6" stroke-opacity="0.25" stroke-width="0.35">
-          <rect x="-1" y="0" width="1" height="1"/>
-          <rect x="-2" y="-1" width="1" height="1"/>
-          <rect x="-2" y="-1" width="2" height="2"/>
-          <rect x="0" y="-3" width="3" height="3"/>
-          <rect x="-5" y="0" width="5" height="5"/>
-          <rect x="3" y="-3" width="8" height="8"/>
-          <rect x="-10" y="-13" width="13" height="13"/>
-          <rect x="3" y="8" width="21" height="21"/>
+    <svg width="200" height="128" viewBox="-25 -16 36 23" aria-hidden="true">
+      <g transform="scale(7)">
+        <g fill="none" stroke="#00d4e6" stroke-opacity="0.25" stroke-width="0.15">
+          <path d="M 0 1 L 0 0 L 1 0 L 1 1 Z"/>
+          <path d="M 2 1 L 1 1 L 1 0 L 2 0 Z"/>
+          <path d="M 2 -2 L 2 0 L 0 0 L 0 -2 Z"/>
+          <path d="M -3 -2 L 0 -2 L 0 1 L -3 1 Z"/>
+          <path d="M -3 6 L -3 1 L 2 1 L 2 6 Z"/>
+          <path d="M 10 6 L 2 6 L 2 -2 L 10 -2 Z"/>
+          <path d="M 10 -15 L 10 -2 L -3 -2 L -3 -15 Z"/>
+          <path d="M -24 -15 L -3 -15 L -3 6 L -24 6 Z"/>
         </g>
-        <path d="M 0 0 A 1 1 0 0 0 -1 1 A 1 1 0 0 0 -2 0 A 2 2 0 0 0 0 -2 A 3 3 0 0 0 3 1 A 5 5 0 0 0 -2 6 A 8 8 0 0 0 -10 -2 A 13 13 0 0 0 3 -15 A 21 21 0 0 0 24 6"
-              fill="none" stroke="#00d4e6" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M 0 0 A 1 1 0 0 0 1 1 A 1 1 0 0 0 2 0 A 2 2 0 0 0 0 -2 A 3 3 0 0 0 -3 1 A 5 5 0 0 0 2 6 A 8 8 0 0 0 10 -2 A 13 13 0 0 0 -3 -15 A 21 21 0 0 0 -24 6"
+              fill="none" stroke="#00d4e6" stroke-width="0.35" stroke-linecap="round"/>
       </g>
     </svg>
     <h1>Outils</h1>
