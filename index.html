@@ -51,10 +51,11 @@
   /* Cartes tcolorbox : colback=white, colframe=mycyan, ombre */
   .grille {
     width: 100%;
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: flex; flex-wrap: wrap; justify-content: center;
     gap: 18px;
   }
   .carte {
+    flex: 1 1 230px; min-width: 220px; max-width: 330px;
     background: #fff; border: 2pt solid var(--mycyan);
     border-radius: 4mm; padding: 16px 18px; text-decoration: none; color: #000;
     box-shadow: 4px 4px 10px rgba(0,0,0,.2);
@@ -113,6 +114,11 @@
     <a class="carte" href="https://g-terrien.github.io/Generateur_figure/generateur%20reperes.html">
       <h2>Générateur de figures</h2>
       <p>Génération de figures de géométrie pour illustrer cours, exercices et devoirs.</p>
+      <span class="ouvrir">Ouvrir l'application →</span>
+    </a>
+    <a class="carte" href="https://g-terrien.github.io/horloge/">
+      <h2>Horloge d'épreuve</h2>
+      <p>Horloge type Baccalauréat pour chronométrer les épreuves et les devoirs en temps limité.</p>
       <span class="ouvrir">Ouvrir l'application →</span>
     </a>
   </div>
