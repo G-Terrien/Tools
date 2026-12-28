@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street of Porterie</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #1d1f2a; color: #eee; line-height: 1.5;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  }
+  h1 { margin: 16px 0 4px; font-size: 1.4rem; letter-spacing: 1px; }
+  .note { color: #9aa; font-size: .85rem; margin-bottom: 10px; }
+  #game { width: min(960px, 96vw); }
+  #game .container { aspect-ratio: 3 / 2; }
+  .retour { margin: 14px 0 24px; }
+  .retour a { color: #6cf; }
+</style>
+</head>
+<body>
+  <h1>STREET OF PORTERIE</h1>
+  <p class="note">Beat 'em up procédural GBA &mdash; A : poing, B : pied, START : jouer. Manette ou clavier.</p>
+  <div id="game"></div>
+  <p class="retour"><a href="index.html">&larr; Retour aux outils</a></p>
+
+  <script>
+    EJS_player = '#game';
+    EJS_core = 'gba';
+    EJS_gameUrl = 'https://raw.githubusercontent.com/G-Terrien/street-of-porterie/main/street_of_porterie.gba';
+    EJS_gameName = 'Street of Porterie';
+    EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    EJS_startOnLoaded = true;
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
