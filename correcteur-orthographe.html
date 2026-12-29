@@ -67,6 +67,17 @@
     flex: 1; min-width: 220px;
     border: 1px solid #bbb; border-radius: 3mm; padding: 8px 10px; font: inherit;
   }
+  .dictee { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .dictee label { font-weight: bold; font-size: .95rem; }
+  .dictee select {
+    border: 1px solid #bbb; border-radius: 3mm; padding: 6px 8px; font: inherit; font-size: .9rem;
+  }
+  .dictee button {
+    background: #fff; border: 2pt solid var(--mycyan);
+    border-radius: 3mm; padding: 6px 12px; font: inherit; font-size: .9rem;
+    cursor: pointer; box-shadow: 2px 2px 6px rgba(0,0,0,.15);
+  }
+  .dictee button.ecoute { border-color: var(--rouge-tete); color: var(--rouge-tete); }
   .message { font-size: .92rem; color: var(--rouge-tete); min-height: 1.4em; text-align: center; }
   .message.ok { color: #007700; }
   .ok-box { display: none; gap: 10px; align-items: center; }
@@ -94,7 +105,17 @@
 
   <div class="zone">
     <label for="texte">Texte à traiter</label>
-    <textarea id="texte" placeholder="Collez ici votre texte…"></textarea>
+    <div class="dictee" id="dictee">
+      <label for="langue-dictee">Dicter</label>
+      <select id="langue-dictee">
+        <option value="fr-FR" selected>Français</option>
+        <option value="en-GB">Anglais</option>
+        <option value="de-DE">Allemand</option>
+        <option value="es-ES">Espagnol</option>
+      </select>
+      <button id="btn-dictee">🎙️ Démarrer la dictée</button>
+    </div>
+    <textarea id="texte" placeholder="Collez ou dictez ici votre texte…"></textarea>
     <div class="actions">
       <button data-action="corriger">Corriger</button>
       <button data-action="reformuler">Reformuler</button>
@@ -227,6 +248,55 @@ $('btn-inserer').addEventListener('click', () => {
   $('ok-box').classList.remove('visible');
   afficher('Résultat placé dans le texte initial.', true);
 });
+
+// ----- Dictée vocale (Web Speech API : Chrome, Edge, Safari) -----
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  let reco = null;
+  let enEcoute = false;
+  $('btn-dictee').addEventListener('click', () => {
+    if (!enEcoute) {
+      reco = new SR();
+      reco.lang = $('langue-dictee').value;
+      reco.continuous = true;
+      reco.interimResults = false;
+      reco.onresult = e => {
+        let morceau = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) morceau += e.results[i][0].transcript;
+        }
+        if (morceau !== '') {
+          const zone = $('texte');
+          zone.value = (zone.value === '' ? '' : zone.value.replace(/\s+$/, '') + ' ') + morceau;
+        }
+      };
+      reco.onend = () => {
+        if (enEcoute) {
+          try { reco.start(); } catch (err) { arreterDictee(); }
+        }
+      };
+      reco.onerror = e => {
+        arreterDictee();
+        afficher('Dictée : ' + e.error, false);
+      };
+      try { reco.start(); } catch (err) { afficher('Dictée indisponible.', false); return; }
+      enEcoute = true;
+      $('btn-dictee').textContent = '⏹ Arrêter la dictée';
+      $('btn-dictee').classList.add('ecoute');
+      afficher('Dictée en cours — parlez.', true);
+    } else {
+      arreterDictee();
+    }
+  });
+  function arreterDictee() {
+    enEcoute = false;
+    if (reco) { try { reco.stop(); } catch (err) {} reco = null; }
+    $('btn-dictee').textContent = '🎙️ Démarrer la dictée';
+    $('btn-dictee').classList.remove('ecoute');
+  }
+} else {
+  $('dictee').style.display = 'none';
+}
 
 function afficher(texte, ok) {
   message.textContent = texte;
