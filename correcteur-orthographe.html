@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correcteur d'orthographe</title>
+<style>
+  :root {
+    --mycyan: #00d4e6;
+    --myyellow: #ffffcc;
+    --bleu-titre: #1a3f8f;
+    --rouge-tete: #cc0000;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #ffffff; color: #000; line-height: 1.5; font-size: 16px;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  .entete {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 24px; border-bottom: 1px solid #ddd; flex-wrap: wrap; gap: 4px;
+  }
+  .entete .g, .entete .d {
+    color: var(--rouge-tete); font-weight: bold; font-size: .85rem;
+  }
+  main {
+    width: 100%; max-width: 900px; margin: 0 auto;
+    padding: 30px 24px 40px; flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 26px;
+  }
+  .titre-box {
+    background: var(--myyellow);
+    border: 2pt solid var(--mycyan);
+    border-radius: 6mm;
+    box-shadow: 6px 6px 12px rgba(128,128,128,.5);
+    width: 80%; max-width: 560px;
+    padding: 22px 24px; text-align: center;
+  }
+  .titre-box h1 {
+    color: var(--bleu-titre); font-size: clamp(1.5rem, 5vw, 2.2rem); font-weight: bold;
+  }
+  .titre-box p { font-size: .92rem; color: #333; margin-top: 6px; }
+  .zone {
+    width: 100%;
+    border: 2pt solid var(--mycyan); border-radius: 4mm;
+    padding: 18px; box-shadow: 4px 4px 10px rgba(0,0,0,.2);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .zone label { font-weight: bold; font-size: .95rem; }
+  textarea {
+    width: 100%; min-height: 140px; resize: vertical;
+    border: 1px solid #bbb; border-radius: 3mm; padding: 12px;
+    font: inherit; line-height: 1.5;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .actions button, .cle button {
+    background: #fff; border: 2pt solid var(--mycyan);
+    border-radius: 3mm; padding: 8px 14px; font: inherit; font-size: .92rem;
+    cursor: pointer; box-shadow: 2px 2px 6px rgba(0,0,0,.15);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .actions button:hover, .cle button:hover { transform: translateY(-2px); box-shadow: 3px 5px 10px rgba(0,0,0,.25); }
+  .actions button:disabled { opacity: .5; cursor: wait; transform: none; }
+  .cle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cle input {
+    flex: 1; min-width: 220px;
+    border: 1px solid #bbb; border-radius: 3mm; padding: 8px 10px; font: inherit;
+  }
+  .message { font-size: .92rem; color: var(--rouge-tete); min-height: 1.4em; text-align: center; }
+  .message.ok { color: #007700; }
+  .ok-box { display: none; gap: 10px; align-items: center; }
+  .ok-box.visible { display: flex; }
+  details { font-size: .85rem; color: #333; }
+  details div { margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="entete">
+  <span class="g">Outils</span>
+  <span class="d">HDO Terrien</span>
+</div>
+<main>
+  <div class="titre-box">
+    <h1>Correcteur d'orthographe</h1>
+    <p>Collez votre texte, choisissez une action. Clé API conservée uniquement dans votre navigateur.</p>
+  </div>
+
+  <div class="zone cle">
+    <label for="cle">Clé API</label>
+    <input type="password" id="cle" placeholder="Collez votre clé API (console Mistral)" autocomplete="off">
+    <button id="btn-cle">Enregistrer</button>
+  </div>
+
+  <div class="zone">
+    <label for="texte">Texte à traiter</label>
+    <textarea id="texte" placeholder="Collez ici votre texte…"></textarea>
+    <div class="actions">
+      <button data-action="corriger">Corriger</button>
+      <button data-action="reformuler">Reformuler</button>
+      <button data-action="traduire_auto">Traduire (auto)</button>
+      <button data-action="traduire_en">→ Anglais</button>
+      <button data-action="traduire_fr">→ Français</button>
+      <button data-action="traduire_de">→ Allemand</button>
+      <button data-action="traduire_es">→ Espagnol</button>
+      <button data-action="ton_formel">Ton formel</button>
+      <button data-action="concis">Plus concis</button>
+      <button data-action="pedago">Pédagogique</button>
+      <button data-action="courriel">Courriel</button>
+      <button data-action="resume">Résumer</button>
+    </div>
+    <div class="message" id="message"></div>
+    <label for="resultat">Résultat</label>
+    <textarea id="resultat" placeholder="Le résultat apparaîtra ici…" readonly></textarea>
+    <div class="ok-box" id="ok-box">
+      <button id="btn-copier">Copier le résultat</button>
+      <button id="btn-inserer">Remplacer le texte initial</button>
+    </div>
+    <details>
+      <summary>Comment fonctionne cette page ?</summary>
+      <div>
+        Le texte est envoyé directement depuis votre navigateur à l'API (aucun serveur intermédiaire).
+        La clé est enregistrée dans le stockage local de votre navigateur, sur votre machine uniquement ;
+        elle n'est jamais publiée ni transmise ailleurs qu'à l'API. N'utilisez pas cette page sur un
+        ordinateur partagé. N'envoyez jamais de données personnelles d'élèves ou de collègues.
+      </div>
+    </details>
+  </div>
+</main>
+<script>
+'use strict';
+
+const INSTRUCTIONS = {
+  corriger: ["Corrige uniquement les fautes d'orthographe et de grammaire de ce texte, dans sa langue d'origine. Réponds uniquement avec le texte corrigé, sans commentaire.", "mistral-small-latest"],
+  reformuler: ["Reformule ce texte en gardant exactement le même sens, dans sa langue d'origine. Réponds uniquement avec le texte reformulé, sans commentaire.", "mistral-large-latest"],
+  traduire_auto: ["Traduis ce texte. Si le texte est en français, traduis-le en anglais. Sinon, traduis-le en français. Réponds uniquement avec la traduction, sans commentaire.", "mistral-small-latest"],
+  traduire_en: ["Traduis ce texte en anglais. Réponds uniquement avec la traduction, sans commentaire.", "mistral-small-latest"],
+  traduire_fr: ["Traduis ce texte en français. Réponds uniquement avec la traduction, sans commentaire.", "mistral-small-latest"],
+  traduire_de: ["Traduis ce texte en allemand. Réponds uniquement avec la traduction, sans commentaire.", "mistral-small-latest"],
+  traduire_es: ["Traduis ce texte en espagnol. Réponds uniquement avec la traduction, sans commentaire.", "mistral-small-latest"],
+  ton_formel: ["Réécris ce texte dans un ton plus formel et professionnel, en gardant le même sens. Réponds uniquement avec le texte, sans commentaire.", "mistral-large-latest"],
+  concis: ["Réécris ce texte de façon plus concise, en gardant toutes les idées essentielles. Réponds uniquement avec le texte, sans commentaire.", "mistral-large-latest"],
+  pedago: ["Réécris ce texte dans un style pédagogique, clair et accessible à un élève de lycée, en gardant le même sens. Réponds uniquement avec le texte, sans commentaire.", "mistral-large-latest"],
+  courriel: ["Réécris ce texte sous la forme d'un courriel professionnel et courtois (formule d'appel et de politesse incluses), en gardant le même sens. Réponds uniquement avec le texte, sans commentaire.", "mistral-large-latest"],
+  resume: ["Résume ce texte en quelques phrases, dans sa langue d'origine. Réponds uniquement avec le résumé, sans commentaire.", "mistral-small-latest"]
+};
+
+const $ = id => document.getElementById(id);
+const message = $('message');
+const boutons = document.querySelectorAll('.actions button');
+let occupe = false;
+
+$('cle').value = localStorage.getItem('cleApiMistral') || '';
+
+$('btn-cle').addEventListener('click', () => {
+  const cle = $('cle').value.trim();
+  if (cle === '') {
+    localStorage.removeItem('cleApiMistral');
+    afficher('Clé effacée.', false);
+    return;
+  }
+  localStorage.setItem('cleApiMistral', cle);
+  afficher('Clé enregistrée dans ce navigateur.', true);
+});
+
+boutons.forEach(b => b.addEventListener('click', () => executer(b.dataset.action)));
+
+async function executer(action) {
+  if (occupe) return;
+  const cle = localStorage.getItem('cleApiMistral') || $('cle').value.trim();
+  const texte = $('texte').value.trim();
+  if (cle === '') { afficher('Renseignez d\'abord votre clé API.', false); $('cle').focus(); return; }
+  if (texte === '') { afficher('Collez d\'abord un texte.', false); $('texte').focus(); return; }
+  const [instruction, modele] = INSTRUCTIONS[action];
+  occupe = true;
+  boutons.forEach(b => b.disabled = true);
+  afficher('Traitement en cours…', true);
+  try {
+    const reponse = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Authorization': 'Bearer ' + cle
+      },
+      body: JSON.stringify({
+        model: modele,
+        messages: [
+          { role: 'system', content: 'Tu es un assistant de correction de texte. ' + instruction },
+          { role: 'user', content: texte }
+        ],
+        temperature: 0.2
+      })
+    });
+    if (!reponse.ok) {
+      afficher('Erreur API (code ' + reponse.status + '). Vérifiez votre clé.', false);
+      return;
+    }
+    const donnees = await reponse.json();
+    const resultat = (donnees.choices && donnees.choices[0] && donnees.choices[0].message.content || '').trim();
+    if (resultat === '') { afficher('Réponse vide de l\'API.', false); return; }
+    $('resultat').value = resultat;
+    $('ok-box').classList.add('visible');
+    afficher('Terminé.', true);
+  } catch (e) {
+    afficher('Erreur réseau : ' + e.message, false);
+  } finally {
+    occupe = false;
+    boutons.forEach(b => b.disabled = false);
+  }
+}
+
+$('btn-copier').addEventListener('click', () => {
+  navigator.clipboard.writeText($('resultat').value);
+  afficher('Résultat copié dans le presse-papiers.', true);
+});
+
+$('btn-inserer').addEventListener('click', () => {
+  $('texte').value = $('resultat').value;
+  $('resultat').value = '';
+  $('ok-box').classList.remove('visible');
+  afficher('Résultat placé dans le texte initial.', true);
+});
+
+function afficher(texte, ok) {
+  message.textContent = texte;
+  message.classList.toggle('ok', !!ok);
+}
+</script>
+</body>
+</html>
