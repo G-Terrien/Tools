@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page introuvable</title>
+<style>
+  :root {
+    --mycyan: #00d4e6;
+    --mycyan-fonce: #00a8b5;
+    --myyellow: #ffffcc;
+    --bleu-titre: #1a3f8f;
+    --rouge-tete: #cc0000;
+    --gris: #808080;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #ffffff; color: #000; line-height: 1.5; font-size: 16px;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  .entete {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 24px; border-bottom: 1px solid #ddd; flex-wrap: wrap; gap: 4px;
+  }
+  .entete .g, .entete .d {
+    color: var(--rouge-tete); font-weight: bold; font-size: .85rem;
+  }
+  main {
+    width: 100%; max-width: 1000px; margin: 0 auto;
+    padding: 60px 24px 20px; flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 40px;
+  }
+  .titre-box {
+    background: var(--myyellow);
+    border: 2pt solid var(--mycyan);
+    border-radius: 6mm;
+    box-shadow: 6px 6px 12px rgba(128,128,128,.5);
+    width: 80%; max-width: 560px;
+    padding: 28px 24px; text-align: center;
+  }
+  .titre-box h1 {
+    color: var(--bleu-titre); font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: bold;
+  }
+  .titre-box p { margin-top: 14px; color: #333; }
+  .retour {
+    background: #fff; border: 2pt solid var(--mycyan);
+    border-radius: 4mm; padding: 12px 24px; text-decoration: none;
+    color: var(--bleu-titre); font-weight: bold;
+    box-shadow: 4px 4px 10px rgba(0,0,0,.2);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .retour:hover { transform: translateY(-3px); box-shadow: 6px 8px 16px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="entete">
+  <span class="g">Outils</span>
+  <span class="d">HDO Terrien</span>
+</div>
+<main>
+  <div class="titre-box">
+    <h1>404 — Page introuvable</h1>
+    <p>La page demandée n'existe pas ou a été déplacée.</p>
+  </div>
+  <a class="retour" href="/">← Retour aux outils</a>
+</main>
+</body>
+</html>
