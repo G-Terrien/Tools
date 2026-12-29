@@ -196,7 +196,14 @@ async function executer(action) {
       return;
     }
     const donnees = await reponse.json();
-    const resultat = (donnees.choices && donnees.choices[0] && donnees.choices[0].message.content || '').trim();
+    let contenu = donnees.choices && donnees.choices[0] && donnees.choices[0].message.content;
+    if (Array.isArray(contenu)) {
+      contenu = contenu.map(morceau => (morceau && morceau.text) ? morceau.text : '').join('');
+    }
+    if (typeof contenu !== 'string') {
+      contenu = '';
+    }
+    const resultat = contenu.trim();
     if (resultat === '') { afficher('Réponse vide de l\'API.', false); return; }
     $('resultat').value = resultat;
     $('ok-box').classList.add('visible');
