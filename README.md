@@ -21,6 +21,7 @@ Page d'accueil unique donnant accès aux applications en ligne pour l'enseigneme
 | Générateur de figures | https://g-terrien.github.io/Generateur_figure/generateur%20reperes.html |
 | Horloge d'épreuve | https://g-terrien.github.io/horloge/ |
 | Street of Porterie | `street-of-porterie.html` |
+| Veille actualité | https://g-terrien.github.io/Veille-actualite/ |
 
 > Remarque : « Générateur de figures » pointe directement vers `generateur reperes.html` car la racine de ce dépôt affiche le README.
 
