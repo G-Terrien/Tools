@@ -65,6 +65,13 @@
   .carte .icone { height: 30px; display: flex; align-items: center; }
   .carte p { font-size: .92rem; color: #333; flex: 1; }
   .carte .ouvrir { font-size: .85rem; font-weight: bold; color: var(--bleu-titre); }
+  .affichage {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 6px 16px; font-size: .85rem; color: #555;
+  }
+  .affichage label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .affichage input { accent-color: #00d4e6; width: 15px; height: 15px; cursor: pointer; }
+  .carte.optionnelle.masquee { display: none; }
 </style>
 </head>
 <body>
@@ -131,17 +138,41 @@
       <p>Horloge type Baccalauréat pour chronométrer les épreuves et les devoirs en temps limité.</p>
       <span class="ouvrir">Ouvrir l'application →</span>
     </a>
-    <a class="carte" href="street-of-porterie.html">
+    <a class="carte optionnelle" id="c-porterie" href="street-of-porterie.html">
       <span class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00d4e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.4" fill="#00d4e6"/><circle cx="15.5" cy="15.5" r="1.4" fill="#00d4e6"/><circle cx="15.5" cy="8.5" r="1.4" fill="#00d4e6"/><circle cx="8.5" cy="15.5" r="1.4" fill="#00d4e6"/><circle cx="12" cy="12" r="1.4" fill="#00d4e6"/></svg></span>
       <h2>Street of Porterie</h2>
       <p>Beat 'em up procédural (homebrew Game Boy Advance) jouable directement dans le navigateur via émulation.</p>
       <span class="ouvrir">Jouer →</span>
     </a>
-    <a class="carte" href="https://g-terrien.github.io/Veille-actualite/">
+    <a class="carte optionnelle" id="c-veille" href="https://g-terrien.github.io/Veille-actualite/">
       <span class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00d4e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16"/><path d="M6 17V2h12v15"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>
       <h2>Veille actualité</h2>
       <p>Suivi de l'actualité : veille pédagogique et revue de presse consolidées au fil des jours.</p>
       <span class="ouvrir">Ouvrir l'application →</span>
     </a>
   </div>
+  <div class="affichage">
+    Afficher : <label><input type="checkbox" id="ch-veille"> Veille actualité</label>
+    <label><input type="checkbox" id="ch-porterie"> Street of Porterie</label>
+  </div>
 </main>
+<script>
+(function () {
+  var CLE = "outils-cartes-affichees";
+  var paires = [["c-veille", "ch-veille"], ["c-porterie", "ch-porterie"]];
+  var etat = {};
+  try { etat = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) { etat = {}; }
+  paires.forEach(function (paire) {
+    var carte = document.getElementById(paire[0]);
+    var coche = document.getElementById(paire[1]);
+    if (!carte || !coche) return;
+    coche.checked = !!etat[paire[0]];
+    carte.classList.toggle("masquee", !coche.checked);
+    coche.addEventListener("change", function () {
+      etat[paire[0]] = coche.checked;
+      carte.classList.toggle("masquee", !coche.checked);
+      try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {}
+    });
+  });
+})();
+</script>
